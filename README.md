@@ -76,7 +76,7 @@ Agente ADK  →  Lobster Trap :8080  →  Gemini / Vertex / Ollama
 Para jurados que solo quieren ver que funciona **sin API keys**:
 
 ```bash
-git clone <url-del-repo> && cd Syntact_HK1   # o el nombre de tu carpeta
+git clone https://github.com/HCHAPS404/NUREN.git && cd NUREN
 cp .env.example .env                          # LLM_PROVIDER=mock ya viene por defecto
 make up                                       # ~2 min: Postgres, Redis, MinIO, Lobster Trap, API
 make migrate && make seed                     # Schema + usuarios demo + modelos ML placeholder
@@ -190,8 +190,8 @@ Detalle: [`docs/architecture.md`](docs/architecture.md)
 ### Paso 1 — Clonar y configurar entorno
 
 ```bash
-git clone <url-del-repo>
-cd Syntact_HK1          # raíz del monorepo
+git clone https://github.com/HCHAPS404/NUREN.git
+cd NUREN                # raíz del monorepo
 
 cp .env.example .env
 ```
@@ -326,7 +326,7 @@ make clean         # Cachés y node_modules
 ## Estructura del repositorio
 
 ```
-Syntact_HK1/
+NUREN/
 ├── backend/                 # FastAPI, ADK, ML, FHIR, Alembic
 │   ├── app/agents/          # Coordinator + tools + LLMProvider
 │   ├── app/api/v1/          # 11 routers REST
