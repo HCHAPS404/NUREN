@@ -1,0 +1,86 @@
+# ── Python ───────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── Node / pnpm ──────────────────────────────────────────────────
+node_modules/
+.pnpm-store/
+.pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.turbo/
+
+# ── Build outputs ────────────────────────────────────────────────
+dist/
+build/
+.next/
+.expo/
+.expo-shared/
+out/
+*.tsbuildinfo
+
+# ── Env & secrets ────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.crt
+service-account*.json
+gcp-credentials*.json
+
+# ── IDE ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Data (clinical raw data is NEVER committed) ──────────────────
+backend/app/data/raw/**/*.csv
+backend/app/data/raw/**/*.pdf
+backend/app/data/raw/**/*.xlsx
+!backend/app/data/raw/**/.gitkeep
+
+# ── ML artifacts ─────────────────────────────────────────────────
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+*.onnx
+!**/.gitkeep
+
+# ── Logs ─────────────────────────────────────────────────────────
+*.log
+logs/
+lobstertrap_logs/
+
+# ── Database ─────────────────────────────────────────────────────
+*.sqlite
+*.sqlite3
+*.db
+postgres_data/
+redis_data/
+minio_data/
+
+# ── Cursor / planning ────────────────────────────────────────────
+.cursor/

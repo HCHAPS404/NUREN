@@ -1,0 +1,21 @@
+NUREN Platform — Copyright & Attribution Notice
+================================================
+
+Copyright (c) 2026 Equipo NUREN (Syntact HK1)
+
+Proyecto presentado en el marco de hackathon / enterprise AI solutions.
+Este aviso complementa el archivo LICENSE en la raíz del repositorio.
+
+Titulares del copyright (actualizar con nombres legales del equipo):
+  - [Nombre del autor 1] <email@ejemplo.com>
+  - [Nombre del autor 2] <email@ejemplo.com>
+
+Marca no registrada: NUREN® (uso interno del equipo — no autorizar terceros)
+
+Componentes de terceros con atribución requerida:
+  - Google Agent Development Kit (ADK) — licencia del proveedor Google
+  - FastAPI, SQLAlchemy, React, Expo — ver package.json / requirements.txt
+  - TimescaleDB, pgvector, Redis, MinIO — licencias de sus respectivos autores
+
+Para reportar uso no autorizado, suplantación de marca o violación de licencia:
+  contactar al equipo mediante el canal oficial del repositorio.

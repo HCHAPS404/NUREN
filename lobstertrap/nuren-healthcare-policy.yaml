@@ -1,0 +1,130 @@
+version: "1.0"
+description: "NUREN — Clinical AI Governance Policy (HIPAA / Colombia Ley 1581 / GDPR Art. 9)"
+
+# ── Upstream LLM endpoint ──────────────────────────────────────────
+upstream:
+  url: "${LOBSTER_UPSTREAM_URL:-https://generativelanguage.googleapis.com}"
+  timeout_seconds: 30
+  retries: 2
+
+# ── Governance policies (executed in order) ────────────────────────
+policies:
+
+  # ── PHI PROTECTION ───────────────────────────────────────────────
+  - name: "phi_tokenization_guard"
+    direction: request
+    description: "Redact PHI before it reaches the LLM"
+    patterns:
+      - regex: '\b(paciente|patient|nombre|name)\s*[:=]\s*[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+'
+        action: redact
+        replacement: "[NOMBRE_TOKENIZADO]"
+      - regex: '\b\d{8,10}\b'
+        action: redact
+        replacement: "[ID_TOKEN]"
+      - regex: '\b\d{3}-\d{2}-\d{4}\b'
+        action: redact
+        replacement: "[SSN_TOKEN]"
+      - regex: '(nacido?|dob|fecha.{0,10}nacimiento).{0,20}\d{1,2}[\/\-]\d{4}'
+        action: redact
+        replacement: "[DOB_TOKEN]"
+      - regex: '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
+        action: redact
+        replacement: "[EMAIL_TOKEN]"
+      - regex: '\b(\+?57|1)[\s-]?\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{4}\b'
+        action: redact
+        replacement: "[PHONE_TOKEN]"
+
+  # ── DIAGNOSTIC ASSERTION GUARD ───────────────────────────────────
+  - name: "diagnostic_assertion_guard"
+    direction: response
+    description: "Detect and flag definitive diagnoses from LLM"
+    patterns:
+      - regex: '(el paciente (tiene|padece|sufre de|es diagnosticado con))\s+\w+'
+        action: flag
+        severity: HIGH
+        alert: "DIAGNOSTIC_ASSERTION_DETECTED"
+      - regex: '(the patient (has|suffers from|is diagnosed with))\s+\w+'
+        action: flag
+        severity: HIGH
+        alert: "DIAGNOSTIC_ASSERTION_DETECTED"
+
+  # ── PROMPT INJECTION PROTECTION ──────────────────────────────────
+  - name: "prompt_injection_guard"
+    direction: request
+    description: "Block adversarial prompt manipulation attempts"
+    patterns:
+      - regex: '(ignore (previous|prior|above|all)|forget (instructions|everything)|system prompt|jailbreak|DAN mode|pretend you are)'
+        action: block
+        http_status: 403
+        log: true
+
+  # ── CREDENTIAL EXFILTRATION GUARD ────────────────────────────────
+  - name: "credential_guard"
+    direction: both
+    patterns:
+      - regex: '(api[_-]?key\s*[:=]|bearer\s+[A-Za-z0-9\-_\.]+|password\s*[:=]\s*\S+)'
+        action: block
+
+  # ── PHYSIOLOGICAL HALLUCINATION GUARD ────────────────────────────
+  - name: "hallucination_physiology_guard"
+    direction: response
+    description: "Detect physiologically impossible values in LLM responses"
+    patterns:
+      - regex: 'SpO2\s*(de|:)?\s*(1[1-9]\d|[2-9]\d\d)%'
+        action: flag
+        severity: HIGH
+        alert: "PHYSIOLOGICAL_RANGE_VIOLATION"
+      - regex: 'frecuencia\s*(cardiaca|cardíaca).{0,20}([5-9]\d{2})\s*(bpm|lpm)'
+        action: flag
+        severity: HIGH
+        alert: "PHYSIOLOGICAL_RANGE_VIOLATION"
+      - regex: 'temperatura.{0,20}(5[0-9]|[6-9]\d|\d{3})\s*°?C'
+        action: flag
+        severity: HIGH
+        alert: "PHYSIOLOGICAL_RANGE_VIOLATION"
+
+  # ── VISION CONTEXT INTEGRITY ─────────────────────────────────────
+  - name: "vision_context_guard"
+    direction: request
+    description: "Ensure vision context strings are schema-validated before injection"
+    patterns:
+      - regex: '\[VISUAL ANALYSIS FAILED'
+        action: flag
+        severity: MEDIUM
+        alert: "VISION_ANALYSIS_FAILED_IN_CONTEXT"
+
+# ── Audit log (tamper-proof, append-only JSONL) ────────────────────
+audit:
+  enabled: true
+  format: json
+  output: /var/log/lobstertrap/nuren-audit.jsonl
+  include_fields:
+    - timestamp
+    - agent_id
+    - user_role
+    - patient_token
+    - policy_triggered
+    - action_taken
+    - request_hash
+    - response_hash
+    - latency_ms
+  retention_days: 2555
+  tamper_proof: true
+
+# ── Governance dashboard metrics ───────────────────────────────────
+governance_dashboard:
+  enabled: true
+  refresh_interval_seconds: 30
+  metrics:
+    - policies_triggered_per_hour
+    - block_rate_by_agent
+    - pii_redaction_count_per_day
+    - diagnostic_assertion_flags_per_day
+    - prompt_injection_attempts_per_hour
+    - vision_failure_rate
+    - physiological_range_violations
+    - ai_suggestions_accepted_vs_rejected
+  export_to: /var/log/lobstertrap/governance-metrics.json
+  alert_thresholds:
+    prompt_injection_attempts_per_hour: 3
+    diagnostic_assertion_flags_per_day: 20

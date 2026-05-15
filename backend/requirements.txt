@@ -1,0 +1,72 @@
+# ── Web framework ─────────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.17
+slowapi==0.1.9
+websockets==13.1
+
+# ── Data validation & serialization ───────────────────────────────
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# ── Database ──────────────────────────────────────────────────────
+sqlalchemy[asyncio]==2.0.36
+alembic==1.14.0
+asyncpg==0.30.0
+psycopg[binary]==3.2.3
+pgvector==0.3.6
+
+# ── Cache & object storage ────────────────────────────────────────
+redis==5.2.0
+minio==7.2.12
+
+# ── Security ──────────────────────────────────────────────────────
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+pyotp==2.9.0
+cryptography==43.0.3
+
+# ── Logging & observability ───────────────────────────────────────
+structlog==24.4.0
+python-json-logger==2.0.7
+
+# ── Google ADK + Gemini ───────────────────────────────────────────
+google-adk==0.4.0
+google-genai==0.3.0
+
+# ── RAG / embeddings (optional providers) ─────────────────────────
+langchain==0.3.10
+langchain-community==0.3.10
+langchain-google-vertexai==2.0.7
+sentence-transformers==3.3.1
+
+# ── ML / data ─────────────────────────────────────────────────────
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.5.2
+shap==0.46.0
+joblib==1.4.2
+
+# ── ONNX edge inference ───────────────────────────────────────────
+onnxruntime==1.20.1
+
+# ── Federated learning ────────────────────────────────────────────
+flwr==1.13.1
+
+# ── Voice / audio ─────────────────────────────────────────────────
+openai-whisper==20240930
+
+# ── PDF / document loaders ────────────────────────────────────────
+pypdf==5.1.0
+
+# ── HTTP client ───────────────────────────────────────────────────
+httpx==0.28.0
+
+# ── Testing ───────────────────────────────────────────────────────
+pytest==8.3.4
+pytest-asyncio==0.24.0
+pytest-cov==6.0.0
+freezegun==1.5.1
+
+# ── Linting (optional) ────────────────────────────────────────────
+ruff==0.8.2

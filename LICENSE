@@ -1,0 +1,164 @@
+NUREN — Licencia de Software Propietaria
+NUREN — Proprietary Software License
+
+Copyright (c) 2026 Equipo NUREN. Todos los derechos reservados.
+Copyright (c) 2026 NUREN Team. All rights reserved.
+
+================================================================================
+AVISO LEGAL / LEGAL NOTICE
+================================================================================
+
+Este repositorio y todo su contenido (código fuente, documentación, diseño,
+marca, arquitectura, prompts, políticas de gobernanza, modelos derivados y
+materiales asociados) son propiedad exclusiva de los titulares del copyright
+indicados arriba.
+
+This repository and all its contents are the exclusive property of the
+copyright holders named above.
+
+================================================================================
+1. CONCESIÓN LIMITADA / LIMITED GRANT
+================================================================================
+
+Se concede permiso ÚNICAMENTE para:
+
+  (a) Clonar y ejecutar este software en entorno local con fines de
+      EVALUACIÓN, DEMOSTRACIÓN o REVISIÓN TÉCNICA (por ejemplo: jurados de
+      hackathon, inversores bajo NDA, auditores autorizados por escrito).
+
+  (b) Consultar el código con fines educativos personales SIN redistribuir,
+      publicar ni derivar obras del mismo.
+
+Permission is granted ONLY to:
+
+  (a) Clone and run this software locally for EVALUATION, DEMONSTRATION, or
+      TECHNICAL REVIEW (e.g. hackathon judges, investors under NDA, auditors
+      authorized in writing).
+
+  (b) Inspect the code for personal educational purposes WITHOUT redistributing,
+      publishing, or creating derivative works.
+
+Cualquier otro uso requiere autorización previa y por escrito del titular.
+Any other use requires prior written authorization from the rights holder.
+
+================================================================================
+2. PROHIBICIONES EXPRESAS / EXPRESS PROHIBITIONS
+================================================================================
+
+Queda EXPRESAMENTE PROHIBIDO, sin consentimiento escrito del titular:
+
+It is EXPRESSLY PROHIBITED, without written consent from the rights holder, to:
+
+  • Copiar, reproducir, publicar o redistribuir total o parcialmente el
+    software o la documentación.
+
+  • Crear obras derivadas, forks públicos, rebrandings o productos
+    competidores basados en este código o en su arquitectura.
+
+  • Usar el nombre "NUREN", logotipos, identidad visual, capturas de
+    pantalla o materiales de demo para suplantar al equipo original, al
+    producto oficial o a patrocinadores del hackathon.
+
+  • Registrar dominios, marcas, repositorios o perfiles en redes que induzcan
+    a confusión con el proyecto NUREN o con sus autores.
+
+  • Comercializar, sublicenciar, integrar en SaaS hospitalario, o desplegar
+    en producción clínica real sin contrato de licencia comercial.
+
+  • Eliminar o alterar avisos de copyright, esta licencia o atribuciones.
+
+  • Copy, reproduce, publish, or redistribute the software or documentation.
+
+  • Create derivative works, public forks, rebrandings, or competing products.
+
+  • Use the "NUREN" name, logos, or demo materials to impersonate the original
+    team, official product, or hackathon sponsors.
+
+  • Register confusing domains, trademarks, repos, or social profiles.
+
+  • Commercialize, sublicense, or deploy in real clinical production without a
+    commercial license agreement.
+
+  • Remove or alter copyright notices, this license, or attributions.
+
+================================================================================
+3. MARCAS Y PROPIEDAD INTELECTUAL / TRADEMARKS & IP
+================================================================================
+
+"NUREN" y la identidad visual asociada (paleta clínica MTS, flujo de triaje
+pre→activo→post, arquitectura multi-agente documentada) son marcas no
+registradas protegidas por ley de competencia desleal y derechos de autor.
+
+The architecture, agent orchestration design, Lobster Trap policy integration,
+and clinical vision pipeline schemas constitute trade secrets and copyrighted
+expression.
+
+================================================================================
+4. EXENCIÓN DE GARANTÍAS / DISCLAIMER OF WARRANTY
+================================================================================
+
+EL SOFTWARE SE ENTREGA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO. NUREN ES UNA
+HERRAMIENTA DE APOYO A LA DECISIÓN CLÍNICA (CDS), NO UN DISPOSITIVO MÉDICO
+CERTIFICADO. NO SUSTITUYE EL CRITERIO PROFESIONAL NI DIAGNÓSTICO DEFINITIVO.
+
+THE SOFTWARE IS PROVIDED "AS IS". NUREN IS CLINICAL DECISION SUPPORT (CDS),
+NOT A CERTIFIED MEDICAL DEVICE. IT DOES NOT REPLACE PROFESSIONAL JUDGMENT.
+
+================================================================================
+5. LIMITACIÓN DE RESPONSABILIDAD / LIMITATION OF LIABILITY
+================================================================================
+
+En la máxima medida permitida por la ley, los titulares no serán responsables
+por daños directos, indirectos, incidentales o consecuentes derivados del uso
+de este software.
+
+To the maximum extent permitted by law, the rights holders shall not be
+liable for any damages arising from use of this software.
+
+================================================================================
+6. DATOS SINTÉTICOS Y PHI / SYNTHETIC DATA & PHI
+================================================================================
+
+Los datos de demostración son sintéticos. No utilice datos reales de pacientes
+(PHI) sin cumplir HIPAA, Ley 1581/2012 (Colombia), GDPR u otra normativa
+aplicable.
+
+Demo data is synthetic. Do not use real patient PHI without applicable law.
+
+================================================================================
+7. LICENCIAS DE TERCEROS / THIRD-PARTY LICENSES
+================================================================================
+
+Dependencias de terceros (FastAPI, React, Google ADK, TimescaleDB, etc.)
+permanecen bajo sus propias licencias. Esta licencia aplica al código y
+documentación original del proyecto NUREN.
+
+Third-party dependencies retain their own licenses. This license applies to
+original NUREN project code and documentation.
+
+================================================================================
+8. CONTACTO PARA LICENCIAS / LICENSING CONTACT
+================================================================================
+
+Para licencias comerciales, partnerships o permisos de uso:
+For commercial licensing, partnerships, or usage permissions:
+
+  → Abrir un issue privado en el repositorio oficial del equipo, o
+  → Contactar a los autores listados en README.md sección "Equipo".
+
+  → Open a private issue on the official team repository, or
+  → Contact authors listed in README.md "Team" section.
+
+================================================================================
+9. TERMINACIÓN / TERMINATION
+================================================================================
+
+El incumplimiento de cualquier término de esta licencia termina automáticamente
+tu permiso de uso. Debes cesar el uso y destruir todas las copias.
+
+Violation of any term automatically terminates your permission. You must cease
+use and destroy all copies.
+
+================================================================================
+
+Última actualización / Last updated: 2026-05-15

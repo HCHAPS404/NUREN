@@ -1,0 +1,74 @@
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4);
+  background: var(--color-trust);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-main {
+  padding: var(--space-4);
+  display: grid;
+  gap: var(--space-4);
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.app-nav {
+  display: flex;
+  justify-content: space-around;
+  padding: var(--space-2);
+  background: white;
+  border-top: 1px solid var(--color-border);
+  position: sticky;
+  bottom: 0;
+}
+
+.app-nav a {
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  text-align: center;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  min-width: var(--touch-min);
+}
+
+.app-nav a.active {
+  color: var(--color-trust);
+  background: rgba(15, 52, 96, 0.08);
+  font-weight: 600;
+}
+
+.connectivity-banner {
+  padding: var(--space-2) var(--space-4);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.connectivity-banner.cloud {
+  background: var(--alert-normal);
+  color: white;
+}
+
+.connectivity-banner.edge {
+  background: var(--alert-warning);
+  color: var(--color-text-primary);
+}
+
+.connectivity-banner.offline {
+  background: var(--alert-critical);
+  color: white;
+}

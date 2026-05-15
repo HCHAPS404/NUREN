@@ -1,0 +1,28 @@
+{
+  "name": "nuren-platform",
+  "version": "4.0.0",
+  "private": true,
+  "description": "NUREN — AI-Powered Clinical Triage Platform (monorepo root)",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "gen:api": "openapi-typescript http://localhost:8000/api/openapi.json -o packages/api-client/src/schema.ts",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\""
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.6.3",
+    "prettier": "^3.3.3",
+    "openapi-typescript": "^7.4.4"
+  },
+  "workspaces": [
+    "frontend/apps/*",
+    "frontend/packages/*"
+  ]
+}

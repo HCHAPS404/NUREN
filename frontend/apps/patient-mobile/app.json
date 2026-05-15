@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "NUREN Patient",
+    "slug": "nuren-patient",
+    "scheme": "nuren",
+    "version": "4.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": false,
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true }
+  }
+}

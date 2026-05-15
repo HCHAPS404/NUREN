@@ -1,0 +1,4 @@
+# Placeholder for ONNX edge models:
+#   urgency_scorer_int8.onnx
+#   trauma_classifier_int8.onnx
+# Real models are downloaded via `make seed-edge` (TODO).
