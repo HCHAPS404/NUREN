@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
     ALLOWED_HOSTS: str = "localhost,127.0.0.1"
-    CORS_ORIGINS: str = "http://localhost:5173,http://localhost:5174,http://localhost:5175"
+    CORS_ORIGINS: str = "http://localhost:5173,http://localhost:5174,http://localhost:5175,http://localhost:19006"
 
     # ── LLM provider switch ─────────────────────────────────────────
     LLM_PROVIDER: Literal["gemini", "vertex", "ollama", "medgemma", "mock"] = "mock"

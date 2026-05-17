@@ -81,7 +81,7 @@ export function AIDecisionCard({
         </div>
       )}
       <div style={buttonRow}>
-        <button style={{ ...buttonStyle, background: "var(--color-action)", color: "white", border: "none" }} onClick={onValidate} disabled={blocked}>
+        <button style={{ ...buttonStyle, background: "var(--color-primary)", color: "white", border: "none" }} onClick={onValidate} disabled={blocked}>
           Validate
         </button>
         <button style={buttonStyle} onClick={onAdjust} disabled={blocked}>

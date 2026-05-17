@@ -15,7 +15,7 @@ export function GamificationBadge({ id, label, earnedAt, variant = "default" }: 
     padding: "8px 12px",
     borderRadius: "var(--radius-sm)",
     border: "1px solid var(--color-border)",
-    background: variant === "highlight" ? "var(--color-action)" : "white",
+    background: variant === "highlight" ? "var(--color-primary)" : "white",
     color: variant === "highlight" ? "white" : "var(--color-text-primary)",
     fontSize: 12,
     gap: 2,

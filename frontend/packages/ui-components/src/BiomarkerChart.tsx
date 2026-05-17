@@ -75,7 +75,7 @@ export function BiomarkerChart({
     g.append("path")
       .datum(data)
       .attr("fill", "none")
-      .attr("stroke", "var(--color-trust)")
+      .attr("stroke", "var(--color-primary)")
       .attr("stroke-width", 2)
       .attr("d", line);
 
