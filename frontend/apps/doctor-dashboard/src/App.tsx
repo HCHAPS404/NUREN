@@ -8,6 +8,7 @@ import {
   type BiomarkerPoint,
   type StoryMoment,
 } from "@nuren/ui-components";
+import { useAuth } from "@nuren/auth";
 
 const NOW = Date.now();
 const SAMPLE_SPO2: BiomarkerPoint[] = Array.from({ length: 30 }, (_, i) => ({
@@ -41,11 +42,18 @@ const STORY: StoryMoment[] = [
 ];
 
 export function App() {
+  const { isAuthenticated, role } = useAuth();
+
   return (
     <div className="dashboard">
       <header className="dashboard-header">
-        <strong>NUREN · Doctor Dashboard</strong>
-        <div style={{ display: "flex", gap: 12 }}>
+        <div className="header-left">
+          <strong>NUREN · Doctor Dashboard</strong>
+          {isAuthenticated && (
+            <span className="header-role">{role}</span>
+          )}
+        </div>
+        <div className="header-badges">
           <GamificationBadge id="streak" label="Streak 8d" earnedAt="2026-05-07" />
           <GamificationBadge
             id="dx_partner"
@@ -56,63 +64,138 @@ export function App() {
         </div>
       </header>
 
-      <aside className="dashboard-panel left">
-        <h3 style={{ marginTop: 0 }}>Cola de triage</h3>
-        {["PAT-001 · ROJO", "PAT-002 · NARANJA", "PAT-003 · AMARILLO", "PAT-004 · VERDE"].map((label) => (
-          <div
-            key={label}
-            style={{
-              padding: 10,
-              marginBottom: 6,
-              background: "white",
-              borderRadius: 8,
-              border: "1px solid var(--color-border)",
-            }}
-          >
-            {label}
+      <div className="dashboard-grid">
+        <aside className="panel panel-left">
+          <h3 className="panel-title">Cola de triage</h3>
+          {["PAT-001 · ROJO", "PAT-002 · NARANJA", "PAT-003 · AMARILLO", "PAT-004 · VERDE"].map((label) => (
+            <div key={label} className="queue-item">
+              {label}
+            </div>
+          ))}
+        </aside>
+
+        <section className="panel panel-center">
+          <h2 className="panel-title">Historia clínica visual</h2>
+          <PatientStory moments={STORY} mode="clinical" />
+          <div className="section-block">
+            <h3>Biomarcadores</h3>
+            <BiomarkerChart
+              metric="SpO₂"
+              unit="%"
+              data={SAMPLE_SPO2}
+              warningRange={[92, 95]}
+              criticalRange={[88, 92]}
+            />
           </div>
-        ))}
-      </aside>
+          <div className="section-block">
+            <h3>Anatomía interactiva</h3>
+            <AnatomyViewer condition="heart_failure" language="es" />
+          </div>
+        </section>
 
-      <section className="dashboard-panel central">
-        <h2 style={{ marginTop: 0 }}>Historia clínica visual</h2>
-        <PatientStory moments={STORY} mode="clinical" />
-        <div style={{ marginTop: 24 }}>
-          <h3>Biomarcadores</h3>
-          <BiomarkerChart
-            metric="SpO₂"
-            unit="%"
-            data={SAMPLE_SPO2}
-            warningRange={[92, 95]}
-            criticalRange={[88, 92]}
+        <aside className="panel panel-right">
+          <h3 className="panel-title">Sugerencias AI</h3>
+          <AIDecisionCard
+            agent="DiagnosticAgent"
+            grade="E2"
+            suggestion="Sospecha de IC descompensada (73%). Considerar diuréticos + monitoreo cardiopulmonar."
+            supporting_sources={["guia_clinica_iam_colombia.pdf", "sivigila_ira_2023.csv"]}
           />
-        </div>
-        <div style={{ marginTop: 24 }}>
-          <h3>Anatomía interactiva</h3>
-          <AnatomyViewer condition="heart_failure" language="es" />
-        </div>
-      </section>
+          <div className="section-block">
+            <h4 className="subsection-title">Factores SHAP</h4>
+            <SHAPPlot
+              items={[
+                { feature: "spo2_trend_slope_4h", shap_value: -0.18, feature_value: -0.45 },
+                { feature: "rr_mean_1h", shap_value: 0.12, feature_value: 22 },
+                { feature: "news2_score_current", shap_value: 0.09, feature_value: 6 },
+                { feature: "hr_hrv_rmssd", shap_value: -0.05, feature_value: 12 },
+              ]}
+            />
+          </div>
+        </aside>
+      </div>
 
-      <aside className="dashboard-panel right">
-        <h3 style={{ marginTop: 0 }}>Sugerencias AI</h3>
-        <AIDecisionCard
-          agent="DiagnosticAgent"
-          grade="E2"
-          suggestion="Sospecha de IC descompensada (73%). Considerar diuréticos + monitoreo cardiopulmonar."
-          supporting_sources={["guia_clinica_iam_colombia.pdf", "sivigila_ira_2023.csv"]}
-        />
-        <div style={{ marginTop: 16 }}>
-          <h4 style={{ marginBottom: 8 }}>Factores SHAP</h4>
-          <SHAPPlot
-            items={[
-              { feature: "spo2_trend_slope_4h", shap_value: -0.18, feature_value: -0.45 },
-              { feature: "rr_mean_1h", shap_value: 0.12, feature_value: 22 },
-              { feature: "news2_score_current", shap_value: 0.09, feature_value: 6 },
-              { feature: "hr_hrv_rmssd", shap_value: -0.05, feature_value: 12 },
-            ]}
-          />
-        </div>
-      </aside>
+      <style>{`
+        .dashboard {
+          min-height: 100vh;
+          display: grid;
+          grid-template-rows: auto 1fr;
+          background: var(--color-surface-alt);
+        }
+        .dashboard-header {
+          padding: 14px 24px;
+          background: var(--color-primary);
+          color: white;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          box-shadow: var(--shadow-sm);
+        }
+        .header-left {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .header-role {
+          font-size: 12px;
+          opacity: 0.8;
+          background: rgba(255,255,255,0.15);
+          padding: 2px 10px;
+          border-radius: 999px;
+        }
+        .header-badges {
+          display: flex;
+          gap: 12px;
+        }
+        .dashboard-grid {
+          display: grid;
+          grid-template-columns: 260px 1fr 300px;
+          gap: 20px;
+          padding: 24px;
+          height: calc(100vh - 62px);
+          overflow: hidden;
+        }
+        .panel {
+          background: var(--color-surface);
+          border-radius: var(--radius-md);
+          padding: 20px;
+          box-shadow: var(--shadow-sm);
+          border: 1px solid var(--color-border);
+          overflow-y: auto;
+        }
+        .panel-title {
+          margin: 0 0 16px 0;
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--color-text-primary);
+        }
+        .subsection-title {
+          margin: 0 0 8px 0;
+          font-size: 14px;
+          font-weight: 600;
+        }
+        .queue-item {
+          padding: 10px 12px;
+          margin-bottom: 6px;
+          background: var(--color-surface-alt);
+          border-radius: var(--radius-sm);
+          border: 1px solid var(--color-border-light);
+          font-size: 13px;
+        }
+        .queue-item:hover {
+          background: var(--color-surface-hover);
+          border-color: var(--color-primary-light);
+        }
+        .section-block {
+          margin-top: 24px;
+        }
+        @media (max-width: 1024px) {
+          .dashboard-grid {
+            grid-template-columns: 1fr;
+            height: auto;
+          }
+        }
+      `}</style>
     </div>
   );
 }

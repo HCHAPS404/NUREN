@@ -65,7 +65,7 @@ export function PatientStory({ moments, mode }: Props) {
             </div>
           )}
           {m.action && (
-            <div style={{ fontSize: 13, color: "var(--color-action)" }}>
+            <div style={{ fontSize: 13, color: "var(--color-primary)" }}>
               ► {m.action}
             </div>
           )}

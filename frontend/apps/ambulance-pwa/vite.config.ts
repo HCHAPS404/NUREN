@@ -10,8 +10,8 @@ export default defineConfig({
       manifest: {
         name: "NUREN Ambulance",
         short_name: "NUREN AMB",
-        theme_color: "#0F3460",
-        background_color: "#0F3460",
+        theme_color: "#2563EB",
+        background_color: "#2563EB",
         display: "standalone",
         start_url: "/",
         icons: [],

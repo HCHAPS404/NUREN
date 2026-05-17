@@ -71,7 +71,7 @@ def _set_request_user(request: Request, user: CurrentUser) -> None:
 
 async def resolve_current_user(
     request: Request | None = None,
-    token: str | None = Depends(oauth2_scheme),
+    token: str | None = None,
 ) -> CurrentUser:
     """Resolve the current authenticated user from the JWT.
 
@@ -79,6 +79,13 @@ async def resolve_current_user(
     provided and `ENVIRONMENT=development`. This keeps the skeleton
     usable during early bring-up; production rejects missing tokens.
     """
+    # Extract token from Authorization header when Depends(oauth2_scheme)
+    # hasn't already resolved it (e.g. when called by get_current_user).
+    if token is None and request is not None:
+        auth: str | None = request.headers.get("Authorization")
+        if auth and auth.startswith("Bearer "):
+            token = auth[7:]
+
     if token is None:
         if settings.is_production:
             raise HTTPException(

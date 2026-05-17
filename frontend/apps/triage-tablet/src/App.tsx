@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-
 import { CrisisRoomMap, type PatientNode } from "@nuren/ui-components";
+import { useApiClient } from "@nuren/api-client/provider";
+import { useAuth } from "@nuren/auth";
 
 const SYNTHETIC_NODES: PatientNode[] = [
   { id: "1", token: "PAT-001", urgency_score: 92, mts_level: "ROJO", spo2: 87, heart_rate: 128, wait_minutes: 2, active_alert: true, bed_position: { x: 120, y: 120 } },
@@ -10,18 +11,18 @@ const SYNTHETIC_NODES: PatientNode[] = [
 ];
 
 export function App() {
+  const api = useApiClient();
+  const { session } = useAuth();
   const [crisisMode, setCrisisMode] = useState(false);
   const [queue, setQueue] = useState<PatientNode[]>(SYNTHETIC_NODES);
 
   useEffect(() => {
-    const base = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
-    fetch(`${base}/api/v1/triage/queue`)
-      .then((r) => r.json())
-      .then((items: Array<Partial<PatientNode>>) =>
+    api.triageQueue()
+      .then((items) =>
         setQueue(
           items.map((it, idx) => ({
             id: String(idx + 1),
-            token: it.token ?? `PAT-${idx}`,
+            token: it.patient_token ?? `PAT-${idx}`,
             urgency_score: it.urgency_score ?? 0,
             mts_level: (it.mts_level ?? "VERDE") as PatientNode["mts_level"],
             spo2: it.spo2 ?? 97,
@@ -33,7 +34,7 @@ export function App() {
         ),
       )
       .catch(() => setQueue(SYNTHETIC_NODES));
-  }, []);
+  }, [api]);
 
   const sorted = useMemo(
     () => [...queue].sort((a, b) => b.urgency_score - a.urgency_score),
@@ -41,33 +42,25 @@ export function App() {
   );
 
   return (
-    <div style={{ minHeight: "100vh", display: "grid", gridTemplateRows: "auto 1fr" }}>
-      <header
-        style={{
-          padding: 16,
-          background: "var(--color-trust)",
-          color: "white",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <strong>NUREN · Triage Tablet</strong>
+    <div className="app-shell">
+      <header className="app-header">
+        <div className="app-header-left">
+          <strong>NUREN · Triage Tablet</strong>
+          {session && (
+            <span style={{ fontSize: 12, opacity: 0.8, marginLeft: 12 }}>
+              {session.role}
+            </span>
+          )}
+        </div>
         <button
+          className={`btn ${crisisMode ? "btn-danger" : "btn-outline"}`}
           onClick={() => setCrisisMode((c) => !c)}
-          style={{
-            padding: "10px 14px",
-            background: crisisMode ? "var(--triage-red)" : "white",
-            color: crisisMode ? "white" : "var(--color-trust)",
-            border: "none",
-            borderRadius: "var(--radius-sm)",
-            fontWeight: 700,
-          }}
         >
           {crisisMode ? "EXIT CRISIS ROOM" : "CRISIS ROOM MODE"}
         </button>
       </header>
-      <main style={{ padding: 16 }}>
+
+      <main className="app-main">
         {crisisMode ? (
           <CrisisRoomMap
             patients={queue}
@@ -76,48 +69,129 @@ export function App() {
             height={520}
           />
         ) : (
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
-            <thead>
-              <tr style={{ background: "var(--color-surface)" }}>
-                <th style={{ textAlign: "left", padding: 12 }}>Score</th>
-                <th style={{ textAlign: "left", padding: 12 }}>Token</th>
-                <th style={{ textAlign: "left", padding: 12 }}>MTS</th>
-                <th style={{ textAlign: "left", padding: 12 }}>Espera</th>
-                <th style={{ textAlign: "left", padding: 12 }}>Vitales</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sorted.map((p) => (
-                <tr key={p.id} style={{ borderTop: "1px solid var(--color-border)" }}>
-                  <td style={{ padding: 12, fontWeight: 700 }}>{p.urgency_score.toFixed(0)}</td>
-                  <td style={{ padding: 12, fontFamily: "var(--font-mono)" }}>{p.token}</td>
-                  <td style={{ padding: 12 }}>
-                    <span
-                      style={{
-                        padding: "2px 8px",
-                        borderRadius: 999,
-                        color: "white",
-                        background:
-                          p.mts_level === "ROJO" ? "var(--triage-red)"
-                          : p.mts_level === "NARANJA" ? "var(--triage-orange)"
-                          : p.mts_level === "AMARILLO" ? "var(--triage-yellow)"
-                          : p.mts_level === "VERDE" ? "var(--triage-green)"
-                          : "var(--triage-blue)",
-                      }}
-                    >
-                      {p.mts_level}
-                    </span>
-                  </td>
-                  <td style={{ padding: 12 }}>{p.wait_minutes} min</td>
-                  <td style={{ padding: 12 }}>
-                    SpO₂ {p.spo2}% · FC {p.heart_rate}
-                  </td>
+          <div className="card">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Score</th>
+                  <th>Token</th>
+                  <th>MTS</th>
+                  <th>Espera</th>
+                  <th>Vitales</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {sorted.map((p) => (
+                  <tr key={p.id}>
+                    <td className="td-strong">{p.urgency_score.toFixed(0)}</td>
+                    <td className="td-mono">{p.token}</td>
+                    <td>
+                      <span
+                        className="badge"
+                        style={{
+                          background:
+                            p.mts_level === "ROJO" ? "var(--triage-red)"
+                            : p.mts_level === "NARANJA" ? "var(--triage-orange)"
+                            : p.mts_level === "AMARILLO" ? "var(--triage-yellow)"
+                            : p.mts_level === "VERDE" ? "var(--triage-green)"
+                            : "var(--triage-blue)",
+                        }}
+                      >
+                        {p.mts_level}
+                      </span>
+                    </td>
+                    <td>{p.wait_minutes} min</td>
+                    <td>SpO₂ {p.spo2}% · FC {p.heart_rate}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </main>
+
+      <style>{`
+        .app-shell {
+          min-height: 100vh;
+          display: grid;
+          grid-template-rows: auto 1fr;
+          background: var(--color-surface-alt);
+        }
+        .app-header {
+          padding: 14px 24px;
+          background: var(--color-primary);
+          color: white;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          box-shadow: var(--shadow-sm);
+        }
+        .app-header-left {
+          display: flex;
+          align-items: center;
+        }
+        .app-main {
+          padding: 24px;
+          overflow: auto;
+        }
+        .card {
+          background: var(--color-surface);
+          border-radius: var(--radius-md);
+          box-shadow: var(--shadow-sm);
+          border: 1px solid var(--color-border);
+          overflow: hidden;
+        }
+        .table {
+          width: 100%;
+          border-collapse: collapse;
+        }
+        .table th {
+          text-align: left;
+          padding: 12px 16px;
+          background: var(--color-surface-alt);
+          font-size: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          color: var(--color-text-secondary);
+          border-bottom: 2px solid var(--color-border);
+        }
+        .table td {
+          padding: 12px 16px;
+          border-bottom: 1px solid var(--color-border-light);
+        }
+        .table tbody tr:hover {
+          background: var(--color-surface-hover);
+        }
+        .td-strong { font-weight: 700; font-size: 16px; }
+        .td-mono { font-family: var(--font-mono); font-size: 13px; }
+        .badge {
+          display: inline-block;
+          padding: 2px 10px;
+          border-radius: 999px;
+          color: white;
+          font-size: 12px;
+          font-weight: 600;
+        }
+        .btn {
+          padding: 8px 16px;
+          border-radius: var(--radius-sm);
+          font-weight: 600;
+          font-size: 13px;
+          cursor: pointer;
+          border: none;
+          transition: var(--transition-fast);
+        }
+        .btn-outline {
+          background: rgba(255,255,255,0.15);
+          color: white;
+          border: 1px solid rgba(255,255,255,0.3);
+        }
+        .btn-outline:hover { background: rgba(255,255,255,0.25); }
+        .btn-danger {
+          background: var(--triage-red);
+          color: white;
+        }
+      `}</style>
     </div>
   );
 }

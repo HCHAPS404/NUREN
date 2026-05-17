@@ -28,7 +28,7 @@ export function AnatomyViewer({ condition, language = "es", height = 280 }: Prop
   const narration = CONDITION_NARRATION_ES[condition] || "Visualización anatómica no disponible aún.";
   const containerStyle: CSSProperties = {
     height,
-    background: "linear-gradient(160deg, var(--color-trust), var(--color-action))",
+    background: "linear-gradient(160deg, var(--color-primary), var(--color-primary-dark))",
     borderRadius: "var(--radius-md)",
     display: "flex",
     flexDirection: "column",

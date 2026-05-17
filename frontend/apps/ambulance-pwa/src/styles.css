@@ -1,7 +1,8 @@
 .app-shell {
   min-height: 100vh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto;
+  background: var(--color-surface-alt);
 }
 
 .app-header {
@@ -9,11 +10,12 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--space-4);
-  background: var(--color-trust);
+  background: var(--color-primary);
   color: white;
   position: sticky;
   top: 0;
   z-index: 10;
+  box-shadow: var(--shadow-sm);
 }
 
 .app-main {
@@ -29,10 +31,11 @@
   display: flex;
   justify-content: space-around;
   padding: var(--space-2);
-  background: white;
+  background: var(--color-surface);
   border-top: 1px solid var(--color-border);
   position: sticky;
   bottom: 0;
+  box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .app-nav a {
@@ -43,11 +46,12 @@
   padding: var(--space-2);
   border-radius: var(--radius-sm);
   min-width: var(--touch-min);
+  transition: var(--transition-fast);
 }
 
 .app-nav a.active {
-  color: var(--color-trust);
-  background: rgba(15, 52, 96, 0.08);
+  color: var(--color-primary);
+  background: var(--color-primary-50);
   font-weight: 600;
 }
 
@@ -65,7 +69,7 @@
 
 .connectivity-banner.edge {
   background: var(--alert-warning);
-  color: var(--color-text-primary);
+  color: white;
 }
 
 .connectivity-banner.offline {
